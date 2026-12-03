@@ -1,5 +1,6 @@
 ---
 import '../../styles.css';
+import NavPOS from '../../components/NavPOS.astro';
 import { supabase } from '../../lib/supabase.js';
 
 const role    = Astro.locals.userRole;
@@ -199,69 +200,7 @@ const SUPABASE_ANON_KEY = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
   <body class="text-gray-800 min-h-screen" data-supabase-url={SUPABASE_URL} data-supabase-anon-key={SUPABASE_ANON_KEY} data-admin={String(isAdmin)}>
     <div class="page-bg"></div>
 
-    <header class="w-full h-16 bg-gray-900 shadow-lg border-b-4 border-orange-500 relative z-10 flex items-center shrink-0">
-      <div class="w-full max-w-[98%] mx-auto px-4 flex justify-between items-center">
-        
-        <div class="flex items-center space-x-4">
-          <div class="w-12 h-12 bg-black rounded-xl flex items-center justify-center shadow-lg overflow-hidden shrink-0 border border-gray-700">
-            <img src="/logo.png" alt="Torque Repuestos" class="w-full h-full object-contain p-1" onerror="this.src='https://placehold.co/100x100?text=PR'" />
-          </div>
-          <div class="hidden lg:block">
-            <h1 class="text-xl font-bold text-white tracking-wide leading-tight">Torque Repuestos</h1>
-            <p class="text-orange-400 text-[10px] font-black uppercase tracking-widest">Sistema de Gestión</p>
-          </div>
-        </div>
-
-        <nav class="flex gap-1 md:gap-2 overflow-x-auto custom-scrollbar pb-1 md:pb-0">
-          <a href="/pos/inicio" data-astro-prefetch class="nav-link px-3 md:px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-all text-gray-300 border border-transparent hover:bg-gray-800 hover:text-white whitespace-nowrap">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-            </svg>
-            <span class="hidden md:inline">Inicio</span>
-          </a>
-          <a href="/pos/ventas" data-astro-prefetch class="nav-link px-3 md:px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-all text-gray-300 border border-transparent hover:bg-gray-800 hover:text-white whitespace-nowrap">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-            </svg>
-            <span class="hidden md:inline">Ventas</span>
-          </a>
-
-          <a href="/pos/historial" data-astro-prefetch class="nav-link px-3 md:px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-all text-gray-300 border border-transparent hover:bg-gray-800 hover:text-white whitespace-nowrap">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <span class="hidden md:inline">Historial</span>
-          </a>
-
-          <a href="/pos" data-astro-prefetch class="nav-link px-3 md:px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-all text-gray-300 border border-transparent hover:bg-gray-800 hover:text-white whitespace-nowrap">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-            </svg>
-            <span class="hidden md:inline">Inventario</span>
-          </a>
-
-          {isAdmin && (
-            <a href="/pos/estadisticas" data-astro-prefetch class="nav-link px-3 md:px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-all text-gray-300 border border-transparent hover:bg-gray-800 hover:text-white whitespace-nowrap">
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
-              <span class="hidden md:inline">Estadísticas</span>
-            </a>
-          )}
-          <a href="/pos/clientes" data-astro-prefetch class="nav-link px-3 md:px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-all text-gray-300 border border-transparent hover:bg-gray-800 hover:text-white whitespace-nowrap">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
-            <span class="hidden md:inline">Clientes</span>
-          </a>
-        </nav>
-
-        <div class="hidden sm:block ml-2 pl-2 md:ml-4 md:pl-4 border-l border-gray-700 shrink-0">
-          <a href="/pos/logout" class="text-gray-400 hover:text-red-400 transition-colors p-2 rounded-lg hover:bg-gray-800 flex items-center" title="Cerrar Sesión">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-            </svg>
-          </a>
-        </div>
-
-      </div>
-    </header>
+    <NavPOS />
 
     <main class="max-w-[98%] mx-auto py-4 flex flex-col gap-4 h-[calc(100vh-5rem)]">
       {error && (
@@ -336,7 +275,7 @@ const SUPABASE_ANON_KEY = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
                     <div class="relative mb-2">
                       <div class="relative overflow-hidden rounded-xl neumorphism-inset bg-white">
                         <img
-                          src={ref.imagen_especifica || 'https://placehold.co/400x400?text=Sin+imagen'}
+                          src={ref.imagen_especifica || '/sin-imagen.svg'}
                           alt={ref.modelo}
                           class="w-full h-36 object-contain p-2 bg-gradient-to-br from-white via-white to-orange-50"
                         />
@@ -417,15 +356,14 @@ const SUPABASE_ANON_KEY = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
                 data-imagen={ref.imagen_especifica}
               >
                 <img
-                  src={ref.imagen_especifica || 'https://placehold.co/100x100?text=Sin+imagen'}
+                  src={ref.imagen_especifica || '/sin-imagen.svg'}
                   alt={ref.modelo}
                   class="w-16 h-16 rounded-lg object-cover border border-gray-200"
                 />
 
                 <div class="flex-1 flex flex-col min-w-0">
-                  <span class="text-xs font-black text-gray-400">#{String(ref.id).slice(-6)}</span>
-                  <span class="font-bold text-gray-800 leading-tight truncate">{(ref.familias?.nombre || 'SIN FAMILIA').toUpperCase()}</span>
-                  <span class="text-xs font-medium text-gray-500 uppercase mb-1 truncate">{ref.modelo}</span>
+                  <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider truncate">{ref.familias?.nombre || 'Sin familia'} · #{String(ref.id).slice(-6)}</span>
+                  <span class="font-bold text-gray-800 leading-tight line-clamp-2">{ref.modelo}</span>
 
                   <div class="flex justify-between items-center mt-1 gap-2">
                     <span class="font-black text-blue-600 text-sm">${ref.precio_venta.toLocaleString('es-CO')}</span>
@@ -474,7 +412,7 @@ const SUPABASE_ANON_KEY = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
           <div class="col-span-1 space-y-3">
             <label class="block text-sm font-semibold text-gray-600 uppercase tracking-wide">Imagen</label>
             <div class="neumorphism-inset bg-white p-2 rounded-xl relative group">
-              <img id="addImagePreview" src="https://placehold.co/400x400?text=Subir+Imagen" alt="Vista previa" class="w-full h-40 object-contain p-2 rounded-xl" />
+              <img id="addImagePreview" src="/sin-imagen.svg" alt="Vista previa" class="w-full h-40 object-contain p-2 rounded-xl" />
               <input id="addProductImage" type="file" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer z-10" />
               <div class="absolute inset-2 bg-neutral-900/70 rounded-xl flex items-center justify-center text-white text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity">
                 Haga clic para subir
@@ -561,7 +499,7 @@ const SUPABASE_ANON_KEY = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
           <div class="col-span-1 space-y-3">
             <label class="block text-sm font-semibold text-gray-600 uppercase tracking-wide">Imagen</label>
             <div class="neumorphism-inset bg-white p-2 rounded-xl relative group">
-              <img id="editImagePreview" src="https://placehold.co/400x400?text=Cargando..." alt="Vista previa" class="w-full h-40 object-contain p-2 rounded-xl" />
+              <img id="editImagePreview" src="/sin-imagen.svg" alt="Vista previa" class="w-full h-40 object-contain p-2 rounded-xl" />
               <input id="editProductImage" type="file" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer z-10" />
               <div class="absolute inset-2 bg-neutral-900/70 rounded-xl flex items-center justify-center text-white text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity">
                 Haga clic para cambiar
@@ -664,22 +602,6 @@ const SUPABASE_ANON_KEY = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
       </div>
     </div>}
 
-    <script>
-      (function() {
-        const currentPath = window.location.pathname.replace(/\/$/, ""); 
-        const navLinks = document.querySelectorAll('.nav-link');
-        
-        navLinks.forEach(link => {
-          const href = link.getAttribute('href')?.replace(/\/$/, ""); 
-          const isMatch = (href === '/pos') ? (currentPath === '/pos') : (href && currentPath.includes(href));
-
-          if (isMatch) {
-            link.classList.remove('text-gray-300', 'border-transparent', 'hover:bg-gray-800', 'hover:text-white');
-            link.classList.add('bg-gray-800', 'text-orange-400', 'border-gray-700', 'shadow-inner');
-          }
-        });
-      })();
-    </script>
     <script>
       import '../../lib/pos-client.ts';
     </script>
