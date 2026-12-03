@@ -38,6 +38,8 @@ En el login hay botones de acceso rápido. Puedes hacer ventas, abonos y cotizac
 
 **Modo demo sin base de datos.** Con `PUBLIC_DEMO_MODE=true`, el POS no se conecta a Supabase: usa un cliente que imita la parte de la API que usa la app (consultas, filtros, orden, `single`) y responde desde datos de prueba incluidos en el proyecto, con 106 repuestos, 10 clientes y unas 100 ventas con fechas relativas a hoy. Las ventas, abonos y ediciones funcionan durante la visita y se descartan al recargar. Así la demo nunca queda vacía por una pausa del plan gratuito, y carga más rápido. El mismo código corre en producción contra Supabase con el modo apagado.
 
+**Sin dependencias de CDN.** jsPDF, su plugin de tablas y Chart.js se instalan con npm y se empaquetan con la app, así que las facturas y las gráficas no dependen de que un servidor externo responda. Las imágenes faltantes usan un marcador local.
+
 **Historial fiel.** Cada venta guarda una copia del carrito y del detalle por producto. Si un precio cambia después, las facturas viejas siguen mostrando lo que realmente se cobró.
 
 ## Correr el proyecto

@@ -10,7 +10,8 @@ function franjaDemo(fija: boolean) {
   const posicion = fija ? 'position:fixed;left:0;right:0;top:0' : 'position:sticky;top:0';
   return `
 <div id="franja-demo" style="${posicion};z-index:9999;background:#18181b;color:#fff;font:600 13px/1.4 system-ui,sans-serif;padding:8px 16px;text-align:center;border-bottom:3px solid #ea580c">
-  <span style="color:#fb923c">DEMO</span> · Torque Repuestos es una tienda ficticia con datos de prueba. Puedes recorrer todo el sistema, pero los cambios no se guardan.
+  <style>#franja-demo .corto{display:none}@media (max-width:640px){#franja-demo .largo{display:none}#franja-demo .corto{display:inline}}</style>
+  <span style="color:#fb923c">DEMO</span> · <span class="largo">Torque Repuestos es una tienda ficticia con datos de prueba. Puedes recorrer todo el sistema, pero los cambios no se guardan.</span><span class="corto">Tienda ficticia. Los cambios no se guardan.</span>
 </div>`;
 }
 

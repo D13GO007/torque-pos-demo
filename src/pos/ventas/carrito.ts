@@ -170,7 +170,7 @@ export const abrirModalDescuento = (index: number) => {
   const item = carrito[index];
   currentItemOriginalSubtotal = item.precio * item.cantidad;
 
-  _modName.innerText     = item.familia.toUpperCase() + ' | REF: ' + item.modelo.toUpperCase();
+  _modName.innerText     = item.modelo + ' · ' + item.familia;
   _modOrigPrice.innerText = formatoPesos(item.precio);
   _modQty.innerText       = String(item.cantidad);
   _modOrigTotal.innerText = formatoPesos(currentItemOriginalSubtotal);
@@ -226,8 +226,8 @@ export const renderCarrito = () => {
         'flex justify-between items-center p-2 mb-2 bg-white rounded-lg border border-gray-200 shadow-sm transition-all hover:border-orange-300';
       div.innerHTML = `
         <div class="w-[50%] pr-2 cursor-pointer btn-editar-item group" data-index="${index}" title="Click para aplicar descuento">
-          <p class="text-[11px] font-bold text-gray-800 leading-tight group-hover:text-orange-600 transition-colors uppercase line-clamp-1">${item.familia}</p>
-          <p class="text-[9px] text-gray-500 uppercase mt-0.5 truncate">Ref: ${item.modelo}</p>
+          <p class="text-[9px] text-gray-400 font-bold uppercase tracking-wider truncate">${item.familia}</p>
+          <p class="text-[11px] font-bold text-gray-800 leading-tight group-hover:text-orange-600 transition-colors line-clamp-2">${item.modelo}</p>
           <div class="flex items-center gap-2 mt-0.5">
             <p class="text-[10px] text-gray-500">${formatoPesos(item.precio)} c/u</p>
             ${hasDiscount ? `<span class="bg-green-100 text-green-700 text-[9px] font-bold px-1.5 py-0.5 rounded shadow-sm">-${formatoPesos(descuentoTotal)}</span>` : ''}

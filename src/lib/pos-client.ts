@@ -183,7 +183,7 @@ cards.forEach((card) => {
       targetCard.dataset.stock || '';
 
     const imgUrl =
-      targetCard.dataset.imagen || 'https://placehold.co/400x400?text=Sin+Imagen';
+      targetCard.dataset.imagen || '/sin-imagen.svg';
     (document.getElementById('editImagePreview') as HTMLImageElement).src = imgUrl;
     (document.getElementById('editProductOriginalImage') as HTMLInputElement).value =
       imgUrl;
